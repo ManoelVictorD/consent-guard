@@ -43,6 +43,30 @@ jobs:
       - run: npm test
       - run: npm run build
 
+  console:
+    name: Console silencioso (A39)
+    # ubuntu-24.04: o Playwright 1.57.0 não instala o chromium-headless-shell
+    # no ubuntu-26.04 (runner `ubuntu-latest` atual) — mesmo motivo do
+    # reforma-mcp. O script scripts/check-console.mjs exige o headless
+    # shell 1255 do Playwright 1.57.0 e o painel construído (dist/).
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24.22.3
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Instalar chromium headless shell
+        run: npx -y playwright@1.57.0 install chromium-headless-shell --with-deps
+      - name: Verificar console do painel (A39)
+        run: npm run check:console
+
   audit:
     name: npm audit (HIGH/CRITICAL bloqueia)
     runs-on: ubuntu-latest
