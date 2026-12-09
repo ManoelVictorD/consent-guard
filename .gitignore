@@ -1,0 +1,8 @@
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+consent-report*.json
+consent-report*.md
+consent-inventory.example.json

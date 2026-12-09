@@ -1,0 +1,479 @@
+{
+  "tool": "consent-guard",
+  "version": "1.0.0",
+  "generatedAt": "2026-12-09T05:00:00.000Z",
+  "referenceDate": "2026-12-09",
+  "inventory": {
+    "apps": 12,
+    "ownerLabel": "Exemplo — conta pessoal",
+    "exportedAt": "2026-12-09"
+  },
+  "summary": {
+    "total": 12,
+    "forgotten": 7,
+    "byBand": {
+      "Baixo": 1,
+      "Médio": 6,
+      "Alto": 1,
+      "Crítico": 4
+    },
+    "byProvider": {
+      "google": 5,
+      "microsoft": 3,
+      "github": 4
+    },
+    "criticalAndHigh": 5,
+    "withWritePower": 7
+  },
+  "apps": [
+    {
+      "id": "backup-fotos-2023",
+      "name": "Backup Fotos 2023",
+      "provider": "google",
+      "score": 100,
+      "band": "Crítico",
+      "forgotten": true,
+      "daysSinceLastUse": 547,
+      "grantedAt": "2023-08-02",
+      "lastUsed": "2025-06-10",
+      "verifiedPublisher": false,
+      "scopes": [
+        {
+          "scope": "https://www.googleapis.com/auth/drive",
+          "label": "Acesso TOTAL ao seu Drive (ler, criar e apagar tudo)",
+          "weight": 50,
+          "category": "total",
+          "poderoso": true,
+          "conhecido": true
+        }
+      ],
+      "reasons": [
+        "Escopos somam 50 pontos de risco.",
+        "Sem uso há 547 dias (mais de 1 ano) (+30).",
+        "Editor não verificado pelo provedor (+10).",
+        "App sem página oficial informada (+5).",
+        "Esquecido E com poder de escrita/acesso total (+10)."
+      ]
+    },
+    {
+      "id": "super-admin-tool",
+      "name": "Super Admin Tool",
+      "provider": "github",
+      "score": 100,
+      "band": "Crítico",
+      "forgotten": true,
+      "daysSinceLastUse": 698,
+      "grantedAt": "2024-12-01",
+      "lastUsed": "2025-01-10",
+      "verifiedPublisher": false,
+      "scopes": [
+        {
+          "scope": "admin:org",
+          "label": "Administra as suas organizações (membros e times)",
+          "weight": 50,
+          "category": "total",
+          "poderoso": true,
+          "conhecido": true
+        },
+        {
+          "scope": "delete_repo",
+          "label": "Pode APAGAR os seus repositórios",
+          "weight": 55,
+          "category": "total",
+          "poderoso": true,
+          "conhecido": true
+        }
+      ],
+      "reasons": [
+        "Escopos somam 105 pontos de risco (teto de 55 aplicado).",
+        "Sem uso há 698 dias (mais de 1 ano) (+30).",
+        "Editor não verificado pelo provedor (+10).",
+        "App sem página oficial informada (+5).",
+        "Esquecido E com poder de escrita/acesso total (+10)."
+      ]
+    },
+    {
+      "id": "integracao-slack-email",
+      "name": "Integração Slack-Email",
+      "provider": "microsoft",
+      "score": 95,
+      "band": "Crítico",
+      "forgotten": true,
+      "daysSinceLastUse": 749,
+      "grantedAt": "2023-05-30",
+      "lastUsed": "2024-11-20",
+      "verifiedPublisher": false,
+      "homepage": "https://exemplo.com/slackmail",
+      "scopes": [
+        {
+          "scope": "Mail.Send",
+          "label": "Envia e-mails por você",
+          "weight": 40,
+          "category": "escrita",
+          "poderoso": true,
+          "conhecido": true
+        },
+        {
+          "scope": "User.Read",
+          "label": "Lê o seu perfil básico",
+          "weight": 5,
+          "category": "identidade",
+          "poderoso": false,
+          "conhecido": true
+        }
+      ],
+      "reasons": [
+        "Escopos somam 45 pontos de risco.",
+        "Sem uso há 749 dias (mais de 1 ano) (+30).",
+        "Editor não verificado pelo provedor (+10).",
+        "Esquecido E com poder de escrita/acesso total (+10)."
+      ]
+    },
+    {
+      "id": "crm-vendas-plus",
+      "name": "CRM Vendas Plus",
+      "provider": "microsoft",
+      "score": 85,
+      "band": "Crítico",
+      "forgotten": true,
+      "daysSinceLastUse": 269,
+      "grantedAt": "2024-02-14",
+      "lastUsed": "2026-03-15",
+      "verifiedPublisher": true,
+      "homepage": "https://exemplo.com/crm",
+      "scopes": [
+        {
+          "scope": "Mail.Read",
+          "label": "Lê os seus e-mails",
+          "weight": 30,
+          "category": "leitura",
+          "poderoso": false,
+          "conhecido": true
+        },
+        {
+          "scope": "Calendars.ReadWrite",
+          "label": "Lê e altera a sua agenda",
+          "weight": 35,
+          "category": "escrita",
+          "poderoso": true,
+          "conhecido": true
+        },
+        {
+          "scope": "offline_access",
+          "label": "Mantém o acesso mesmo quando você não está usando (acesso duradouro)",
+          "weight": 10,
+          "category": "persistencia",
+          "poderoso": false,
+          "conhecido": true
+        }
+      ],
+      "reasons": [
+        "Escopos somam 75 pontos de risco (teto de 55 aplicado).",
+        "Sem uso há 269 dias (mais de 6 meses) (+20).",
+        "Esquecido E com poder de escrita/acesso total (+10)."
+      ]
+    },
+    {
+      "id": "relatorios-automaticos",
+      "name": "Relatórios Automáticos",
+      "provider": "microsoft",
+      "score": 75,
+      "band": "Alto",
+      "forgotten": true,
+      "daysSinceLastUse": 203,
+      "grantedAt": "2024-04-18",
+      "lastUsed": "2026-05-20",
+      "verifiedPublisher": true,
+      "homepage": "https://exemplo.com/relatorios",
+      "scopes": [
+        {
+          "scope": "Files.Read.All",
+          "label": "Lê todos os seus arquivos (OneDrive/SharePoint)",
+          "weight": 30,
+          "category": "leitura",
+          "poderoso": false,
+          "conhecido": true
+        },
+        {
+          "scope": "Mail.Read",
+          "label": "Lê os seus e-mails",
+          "weight": 30,
+          "category": "leitura",
+          "poderoso": false,
+          "conhecido": true
+        }
+      ],
+      "reasons": [
+        "Escopos somam 60 pontos de risco (teto de 55 aplicado).",
+        "Sem uso há 203 dias (mais de 6 meses) (+20)."
+      ]
+    },
+    {
+      "id": "agenda-compartilhada",
+      "name": "Agenda Compartilhada",
+      "provider": "google",
+      "score": 55,
+      "band": "Médio",
+      "forgotten": false,
+      "daysSinceLastUse": 38,
+      "grantedAt": "2025-09-01",
+      "lastUsed": "2026-11-01",
+      "verifiedPublisher": true,
+      "homepage": "https://exemplo.com/agenda",
+      "scopes": [
+        {
+          "scope": "https://www.googleapis.com/auth/calendar",
+          "label": "Lê e altera a sua agenda",
+          "weight": 35,
+          "category": "escrita",
+          "poderoso": true,
+          "conhecido": true
+        },
+        {
+          "scope": "https://www.googleapis.com/auth/contacts.readonly",
+          "label": "Lê os seus contatos",
+          "weight": 20,
+          "category": "leitura",
+          "poderoso": false,
+          "conhecido": true
+        }
+      ],
+      "reasons": [
+        "Escopos somam 55 pontos de risco."
+      ]
+    },
+    {
+      "id": "planilhas-pro",
+      "name": "Assistente de Planilhas Pro",
+      "provider": "google",
+      "score": 55,
+      "band": "Médio",
+      "forgotten": false,
+      "daysSinceLastUse": 8,
+      "grantedAt": "2025-03-10",
+      "lastUsed": "2026-12-01",
+      "verifiedPublisher": true,
+      "homepage": "https://exemplo.com/planilhas",
+      "scopes": [
+        {
+          "scope": "https://www.googleapis.com/auth/drive.readonly",
+          "label": "Lê os arquivos do seu Drive",
+          "weight": 30,
+          "category": "leitura",
+          "poderoso": false,
+          "conhecido": true
+        },
+        {
+          "scope": "https://www.googleapis.com/auth/gmail.readonly",
+          "label": "Lê os seus e-mails",
+          "weight": 30,
+          "category": "leitura",
+          "poderoso": false,
+          "conhecido": true
+        }
+      ],
+      "reasons": [
+        "Escopos somam 60 pontos de risco (teto de 55 aplicado)."
+      ]
+    },
+    {
+      "id": "deploy-bot",
+      "name": "Deploy Bot",
+      "provider": "github",
+      "score": 50,
+      "band": "Médio",
+      "forgotten": false,
+      "daysSinceLastUse": 4,
+      "grantedAt": "2025-01-20",
+      "lastUsed": "2026-12-05",
+      "verifiedPublisher": true,
+      "homepage": "https://exemplo.com/deploybot",
+      "scopes": [
+        {
+          "scope": "repo",
+          "label": "Acesso TOTAL aos seus repositórios (ler, escrever e apagar)",
+          "weight": 50,
+          "category": "total",
+          "poderoso": true,
+          "conhecido": true
+        }
+      ],
+      "reasons": [
+        "Escopos somam 50 pontos de risco."
+      ]
+    },
+    {
+      "id": "leitor-rss-antigo",
+      "name": "Leitor de RSS Antigo",
+      "provider": "google",
+      "score": 50,
+      "band": "Médio",
+      "forgotten": true,
+      "daysSinceLastUse": null,
+      "grantedAt": "2022-11-05",
+      "lastUsed": null,
+      "verifiedPublisher": false,
+      "scopes": [
+        {
+          "scope": "openid",
+          "label": "Confirma quem você é (login)",
+          "weight": 5,
+          "category": "identidade",
+          "poderoso": false,
+          "conhecido": true
+        },
+        {
+          "scope": "email",
+          "label": "Vê o seu endereço de e-mail",
+          "weight": 5,
+          "category": "identidade",
+          "poderoso": false,
+          "conhecido": true
+        }
+      ],
+      "reasons": [
+        "Escopos somam 10 pontos de risco.",
+        "Sem registro de uso — o app pode estar esquecido (+25).",
+        "Editor não verificado pelo provedor (+10).",
+        "App sem página oficial informada (+5)."
+      ]
+    },
+    {
+      "id": "old-chat-app",
+      "name": "Old Chat App",
+      "provider": "github",
+      "score": 45,
+      "band": "Médio",
+      "forgotten": true,
+      "daysSinceLastUse": null,
+      "grantedAt": "2021-06-25",
+      "lastUsed": null,
+      "verifiedPublisher": false,
+      "scopes": [
+        {
+          "scope": "read:user",
+          "label": "Lê o seu perfil público",
+          "weight": 5,
+          "category": "identidade",
+          "poderoso": false,
+          "conhecido": true
+        }
+      ],
+      "reasons": [
+        "Escopos somam 5 pontos de risco.",
+        "Sem registro de uso — o app pode estar esquecido (+25).",
+        "Editor não verificado pelo provedor (+10).",
+        "App sem página oficial informada (+5)."
+      ]
+    },
+    {
+      "id": "editor-fotos-online",
+      "name": "Editor de Fotos Online",
+      "provider": "google",
+      "score": 40,
+      "band": "Médio",
+      "forgotten": false,
+      "daysSinceLastUse": 116,
+      "grantedAt": "2024-07-11",
+      "lastUsed": "2026-08-15",
+      "verifiedPublisher": true,
+      "homepage": "https://exemplo.com/editor",
+      "scopes": [
+        {
+          "scope": "https://www.googleapis.com/auth/drive.file",
+          "label": "Acessa só os arquivos que você abriu com o app",
+          "weight": 25,
+          "category": "leitura",
+          "poderoso": false,
+          "conhecido": true
+        },
+        {
+          "scope": "profile",
+          "label": "Vê nome e foto do perfil",
+          "weight": 5,
+          "category": "identidade",
+          "poderoso": false,
+          "conhecido": true
+        }
+      ],
+      "reasons": [
+        "Escopos somam 30 pontos de risco.",
+        "Sem uso há 116 dias (+10)."
+      ]
+    },
+    {
+      "id": "gist-saver",
+      "name": "Gist Saver",
+      "provider": "github",
+      "score": 25,
+      "band": "Baixo",
+      "forgotten": false,
+      "daysSinceLastUse": 1,
+      "grantedAt": "2026-01-08",
+      "lastUsed": "2026-12-08",
+      "verifiedPublisher": true,
+      "homepage": "https://exemplo.com/gistsaver",
+      "scopes": [
+        {
+          "scope": "gist",
+          "label": "Lê e cria gists por você",
+          "weight": 25,
+          "category": "escrita",
+          "poderoso": true,
+          "conhecido": true
+        }
+      ],
+      "reasons": [
+        "Escopos somam 25 pontos de risco."
+      ]
+    }
+  ],
+  "guides": {
+    "google": {
+      "title": "Revogar no Google",
+      "url": "https://myaccount.google.com/permissions",
+      "steps": [
+        "Abra https://myaccount.google.com/permissions e faça login na conta Google que você quer auditar.",
+        "Na lista “Acesso de terceiros”, encontre o app pelo nome.",
+        "Clique no app para ver exatamente o que ele pode acessar.",
+        "Clique em “Remover acesso” e confirme em “OK”.",
+        "Repita para cada app da lista que você não reconhece ou não usa mais."
+      ],
+      "after": [
+        "Se o app era malicioso ou você não o reconhece, troque a senha da conta e ative a verificação em duas etapas.",
+        "Revise também os dispositivos conectados em https://myaccount.google.com/device-activity — um acesso roubado não some só com a troca de senha."
+      ]
+    },
+    "microsoft": {
+      "title": "Revogar na Microsoft",
+      "url": "https://account.microsoft.com/privacy/app-access",
+      "steps": [
+        "Abra https://account.microsoft.com/privacy/app-access e faça login na conta Microsoft que você quer auditar.",
+        "Na lista “Aplicativos e serviços”, encontre o app pelo nome.",
+        "Clique em “Editar” ao lado do app para ver as permissões concedidas.",
+        "Clique em “Remover estas permissões” e confirme.",
+        "Repita para cada app da lista que você não reconhece ou não usa mais."
+      ],
+      "after": [
+        "Se o app era malicioso ou você não o reconhece, troque a senha e ative a verificação em duas etapas.",
+        "Revise os dispositivos em https://account.microsoft.com/devices — no phishing por device-code (Huntress, 03/12/2026), trocar a senha NÃO remove o acesso: é preciso excluir o dispositivo invasor.",
+        "No trabalho, avise o time de segurança: o app pode ter sido autorizado em contas corporativas também."
+      ]
+    },
+    "github": {
+      "title": "Revogar no GitHub",
+      "url": "https://github.com/settings/applications",
+      "steps": [
+        "Abra https://github.com/settings/applications e faça login na conta GitHub que você quer auditar.",
+        "Na aba “Authorized OAuth Apps”, encontre o app pelo nome.",
+        "Clique no app para ver os escopos concedidos (ex.: repo, workflow, delete_repo).",
+        "Clique em “Revoke” e confirme.",
+        "Repita para cada app da lista que você não reconhece ou não usa mais. Revise também a aba “Authorized GitHub Apps”."
+      ],
+      "after": [
+        "Se o app tinha o escopo “repo” ou “workflow”, revise os seus repositórios: commits, workflows e segredos recentes.",
+        "Se você não reconhece o app, troque a senha, revise as chaves SSH e ative a autenticação em dois fatores."
+      ]
+    }
+  }
+}

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="ConsentGuard — auditoria de consentimentos OAuth (Google, Microsoft e GitHub) com pontuação de risco e guia de revogação em pt-BR. Somente leitura, tudo local."
+    />
+    <title>ConsentGuard — Auditoria de consentimentos OAuth</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topo">
+      <div class="topo-conteudo">
+        <div class="marca">
+          <svg class="marca-icone" viewBox="0 0 48 48" aria-hidden="true">
+            <path
+              d="M24 4 L42 10 V24 C42 34 34 42 24 44 C14 42 6 34 6 24 V10 Z"
+              fill="none"
+              stroke="#F9A8D4"
+              stroke-width="3"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M17 24 L22 29 L32 18"
+              fill="none"
+              stroke="#F9A8D4"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <div>
+            <h1>ConsentGuard</h1>
+            <p>Auditoria de consentimentos OAuth — Google · Microsoft · GitHub</p>
+          </div>
+        </div>
+        <p class="selo">Somente leitura · Nada sai da sua máquina · Nenhuma credencial</p>
+      </div>
+    </header>
+
+    <main>
+      <section class="alerta" id="alerta" hidden>
+        <strong>Atenção:</strong>
+        <span id="alerta-texto"></span>
+      </section>
+
+      <section class="kpis" id="kpis" aria-label="Resumo da auditoria"></section>
+
+      <section class="distribuicao" aria-label="Distribuição por faixa de risco">
+        <h2>Distribuição por faixa de risco</h2>
+        <div class="barra" id="barra-distribuicao"></div>
+        <div class="legenda" id="legenda-distribuicao"></div>
+      </section>
+
+      <section class="como-montar">
+        <details>
+          <summary>Como montar o seu inventário (de onde vem essa lista)</summary>
+          <p>
+            O consent-guard <strong>não se conecta</strong> à sua conta e nunca pede
+            senha ou token. Você lista os apps nas telas oficiais de cada provedor,
+            monta o inventário (JSON) e o CLI pontua o risco. O formato está em
+            <code>docs/inventory-format.md</code> e o comando
+            <code>consent-guard init</code> cria um modelo para preencher.
+          </p>
+          <ul>
+            <li>
+              <strong>Google:</strong>
+              <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>
+              — “Acesso de terceiros”.
+            </li>
+            <li>
+              <strong>Microsoft:</strong>
+              <a href="https://account.microsoft.com/privacy/app-access">account.microsoft.com/privacy/app-access</a>
+              — “Aplicativos e serviços”.
+            </li>
+            <li>
+              <strong>GitHub:</strong>
+              <a href="https://github.com/settings/applications">github.com/settings/applications</a>
+              — “Authorized OAuth Apps”.
+            </li>
+          </ul>
+        </details>
+      </section>
+
+      <section class="filtros" aria-label="Filtros">
+        <label>
+          Buscar app
+          <input type="search" id="filtro-busca" placeholder="Nome do app…" autocomplete="off" />
+        </label>
+        <label>
+          Provedor
+          <select id="filtro-provedor">
+            <option value="">Todos</option>
+            <option value="google">Google</option>
+            <option value="microsoft">Microsoft</option>
+            <option value="github">GitHub</option>
+          </select>
+        </label>
+        <label>
+          Faixa de risco
+          <select id="filtro-faixa">
+            <option value="">Todas</option>
+            <option value="Crítico">Crítico</option>
+            <option value="Alto">Alto</option>
+            <option value="Médio">Médio</option>
+            <option value="Baixo">Baixo</option>
+          </select>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="filtro-esquecidos" />
+          Só esquecidos (6+ meses sem uso)
+        </label>
+        <label>
+          Ordenar por
+          <select id="ordenar">
+            <option value="score-desc">Maior risco primeiro</option>
+            <option value="score-asc">Menor risco primeiro</option>
+            <option value="nome">Nome (A–Z)</option>
+            <option value="uso">Sem uso há mais tempo</option>
+          </select>
+        </label>
+      </section>
+
+      <p class="contagem" id="contagem" role="status"></p>
+      <section class="apps" id="apps" aria-label="Apps auditados"></section>
+
+      <section class="fontes">
+        <h2>Por que isso importa</h2>
+        <ul>
+          <li>
+            O profissional médio autorizou <strong>40–90 apps</strong> de terceiros na
+            conta principal e mais da metade não é usada há 6+ meses
+            (LionScripts, 2026).
+          </li>
+          <li>
+            Um token OAuth roubado <strong>não precisa de senha nem de MFA</strong> —
+            já está autenticado. O ConsentFix v3 (02/12/2026) mostrou phishing de
+            consentimento OAuth que contorna MFA por reuso de sessão.
+          </li>
+          <li>
+            No phishing por device-code em M365 (Huntress, 03/12/2026), 468
+            dispositivos invasores atingiram 305 organizações — e trocar a senha
+            <strong>não remove o acesso</strong>: é preciso excluir o dispositivo.
+          </li>
+          <li>
+            Em abr/2026, a Vercel teve um client ID OAuth comprometido — o
+            consentimento em si virou alvo.
+          </li>
+        </ul>
+        <p class="limites">
+          Limite honesto: a pontuação é uma heurística de priorização (escopos +
+          tempo sem uso + editor). Ela não prova que um app foi comprometido — e
+          um app com pontuação baixa ainda pode ser malicioso. Revogue tudo o que
+          você não reconhece ou não usa.
+        </p>
+      </section>
+    </main>
+
+    <dialog id="detalhe" class="detalhe">
+      <form method="dialog" class="detalhe-fechar">
+        <button type="submit" aria-label="Fechar detalhes">Fechar ✕</button>
+      </form>
+      <div id="detalhe-conteudo"></div>
+    </dialog>
+
+    <footer>
+      <p>
+        ConsentGuard 1.0.0 — ferramenta local e gratuita. O relatório exibido aqui
+        foi gerado pelo CLI a partir do seu inventário; nenhum dado sai desta máquina.
+      </p>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
