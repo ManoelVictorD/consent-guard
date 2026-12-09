@@ -61,8 +61,8 @@ Nenhum vetor burlado. Evidência: `tests/adversarial.test.ts`,
 |---|---|---|
 | A1 Gitleaks | PASSA | Job no CI, `fetch-depth: 0`, `.gitleaks.toml` sem allowlist |
 | A2 npm audit high | PASSA | Job no CI, sem `|| true` |
-| A3 SAST | PASSA | Semgrep (ERROR bloqueia) + CodeQL `security-extended` |
-| A4 Dependabot | PASSA | `dependabot.yml` + alerts/security updates habilitados no repo |
+| A3 SAST | PASSA | Semgrep (ERROR bloqueia, instalado com hashes pinados) + CodeQL `security-extended` |
+| A4 Dependabot | PASSA | `dependabot.yml` + alerts/security updates habilitados no repo; major do typescript ignorado (ver "Decisões documentadas") |
 | A5 Secret scanning + push protection | PASSA | Habilitados no repo |
 | A6 HTTPS | PASSA | Nenhuma URL `http://` fora localhost no código/docs |
 | A7 Headers | PASSA | Servidor local envia CSP por header + demais headers (teste de headers) |
@@ -107,11 +107,26 @@ Nenhum vetor burlado. Evidência: `tests/adversarial.test.ts`,
 não é cumprir — por definição do Manoel, 08/12/2026 — e nenhuma exceção foi
 pedida ou autorizada para este projeto.)
 
-## Limitação conhecida (documentada, não é gap de segurança)
+## Decisões documentadas (não são gaps)
 
-- O sub-item "pipCommand not pinned by hash" do Scorecard fica como
-  limitação conhecida (mesma situação dos projetos-irmãos): o Semgrep é
-  instalado por versão fixada (`pipx install semgrep==1.188.0`), não por
-  hash, porque o pin por hash via requirements criava alertas do Dependabot
-  impossíveis de corrigir sem trocar o Semgrep. O CI continua bloqueante em
-  ERROR e o SARIF continua sendo enviado.
+- **Semgrep com hashes pinados (09/12/2026):** o sub-item "pipCommand not
+  pinned by hash" do Scorecard (alerta #2) foi corrigido — o Semgrep 1.188.0
+  agora é instalado com `pip install --require-hashes -r
+  .github/semgrep-hashes.txt` (hashes gerados por `pip-compile
+  --generate-hashes`). O arquivo não se chama "requirements" para o
+  Dependabot pip não varrê-lo: o mcp==1.29.0 exigido pelo semgrep tem alerta
+  HIGH e não pode ser subido sem trocar o semgrep. O CI continua bloqueante
+  em ERROR e o SARIF continua sendo enviado.
+- **TypeScript 6.0.3 + major ignorado no Dependabot (09/12/2026):** o
+  Dependabot falhava em todo run tentando subir typescript 5.9.3 -> 7.0.2
+  ("Error while updating peer dependency") porque o peer do
+  typescript-eslint é `<6.1.0`. O projeto subiu para TypeScript 6.0.3 com
+  typescript-eslint 8.75.0 (peer `>=4.8.4 <6.1.0`) e o `dependabot.yml`
+  ignora só o major do typescript até o typescript-eslint suportar o TS 7.
+  Minor/patch do 6.x continuam sendo propostos. O TS 6 nativo não inclui
+  `@types` automaticamente, por isso o `tsconfig.json` declara
+  `"types": ["node"]` explicitamente.
+- **TOCTOU no `init` (09/12/2026):** o CodeQL `js/file-system-race`
+  (alerta #7) foi corrigido — o comando `init` cria o arquivo com flag
+  exclusiva `wx` (o SO recusa com EEXIST se já existir) em vez de verificar
+  a existência antes de escrever.

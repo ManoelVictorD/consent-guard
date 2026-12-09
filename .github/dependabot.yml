@@ -5,6 +5,17 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    # TypeScript 7.x bloqueado pelo peer do typescript-eslint (<6.1.0):
+    # o Dependabot tentava subir typescript 5.9.3 -> 7.0.2 e a resolução
+    # falhava ("Error while updating peer dependency", runs 48260401440 e
+    # 48260385259 em 09/12/2026). O projeto usa TypeScript 6.0.3 com
+    # typescript-eslint 8.75.0 (peer >=4.8.4 <6.1.0). Ignorar só o major do
+    # typescript até o typescript-eslint suportar o TS 7 — revisar quando
+    # sair typescript-eslint com peer >= 7. Minor/patch do 6.x continuam.
+    ignore:
+      - dependency-name: typescript
+        update-types:
+          - version-update:semver-major
   - package-ecosystem: github-actions
     directory: /
     schedule:

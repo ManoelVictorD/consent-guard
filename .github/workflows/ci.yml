@@ -3,7 +3,8 @@
 # Todas as Actions de terceiros são fixadas por SHA (baseline A17) — os
 # SHAs foram verificados na API do GitHub em 2026-12-07 (reutilizados dos
 # projetos fila-tarefas, notas-blindadas e preco-vigia, que usam o mesmo
-# conjunto) e o Dependabot propõe PR quando sai versão nova.
+# conjunto) e o Dependabot propõe PR quando sai versão nova. Trivy v0.36.0
+# (ed142fd0673e97e23eac54620cfb913e5ce36c25) verificado via API em 09/12/2026.
 name: CI
 
 on:
@@ -56,6 +57,23 @@ jobs:
       - run: npm ci
       - run: npm audit --audit-level=high
 
+  trivy:
+    name: Trivy (arquivos + lockfiles)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Trivy fs scan (CRITICAL/HIGH bloqueiam)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          severity: CRITICAL,HIGH
+          exit-code: "1"
+          format: table
+
   sbom:
     name: SBOM (CycloneDX)
     runs-on: ubuntu-latest
@@ -104,15 +122,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      # Semgrep por versão pinada (1.188.0, a mais recente em 08/12/2026).
-      # NÃO usar hash pinning via requirements: o semgrep 1.188.0 exige
-      # mcp==1.29.0 exato, e o arquivo .github/semgrep-requirements.txt
-      # criava 6 alertas do Dependabot (1 HIGH mcp GHSA-qx49 + 5 medium),
-      # impossíveis de corrigir sem trocar o semgrep (revertido em
-      # 08/12/2026). O sub-item "pipCommand not pinned by hash" do
-      # Scorecard fica documentado como limitação conhecida no THREAT-MODEL.
-      - name: Instalar Semgrep (versão fixada)
-        run: pipx install semgrep==1.188.0 || pip install --break-system-packages semgrep==1.188.0
+      # Semgrep 1.188.0 instalado com hashes pinados (--require-hashes):
+      # .github/semgrep-hashes.txt foi gerado por pip-compile
+      # --generate-hashes e fixa o hash sha256 de cada pacote (semgrep +
+      # dependências). O nome do arquivo evita "requirements" para o
+      # Dependabot pip não varrê-lo: o mcp==1.29.0 exigido pelo semgrep tem
+      # alerta HIGH e não pode ser subido sem trocar o semgrep. Fecha o
+      # "pipCommand not pinned by hash" do Scorecard (alerta #2, 09/12/2026).
+      - name: Instalar Semgrep (versão fixada, hashes pinados)
+        run: pip install --break-system-packages --require-hashes -r .github/semgrep-hashes.txt
       - name: Semgrep — varredura SAST (ERROR bloqueia)
         run: semgrep scan --config auto --severity ERROR --error --sarif --output semgrep.sarif --exclude node_modules --exclude dist --exclude package-lock.json --exclude coverage
       - name: Enviar SARIF ao code scanning

@@ -48,16 +48,19 @@ program
   .action(async (options: { output: string }) => {
     const source = join(repoRoot(), "examples", "inventory.example.json");
     const target = resolve(options.output);
-    if (existsSync(target)) {
-      fail(`O arquivo "${target}" já existe. Apague-o ou escolha outro nome com --output.`);
-    }
     try {
       const text = await readFile(source, "utf-8");
       await mkdir(dirname(target), { recursive: true });
-      await writeFile(target, text, "utf-8");
+      // Criação atômica exclusiva ('wx'): o arquivo só é criado se ainda
+      // não existir — sem verificar-antes-de-usar (TOCTOU, CodeQL
+      // js/file-system-race #7). Se já existir, o SO recusa com EEXIST.
+      await writeFile(target, text, { encoding: "utf-8", flag: "wx" });
       console.info(`Inventário de exemplo criado em ${target}`);
       console.info("Preencha com os seus apps (veja docs/inventory-format.md) e rode: consent-guard audit -i <arquivo>");
-    } catch {
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === "EEXIST") {
+        fail(`O arquivo "${target}" já existe. Apague-o ou escolha outro nome com --output.`);
+      }
       fail("Não foi possível criar o inventário de exemplo.");
     }
   });
