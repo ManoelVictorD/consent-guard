@@ -48,7 +48,7 @@ só existe em `127.0.0.1`.
 
 ## Como usar
 
-Pré-requisito: Node.js ≥ 24.22.3.
+Pré-requisito: Node.js ≥ 24.24.0.
 
 ```bash
 npm install

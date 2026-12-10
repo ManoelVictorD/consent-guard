@@ -72,7 +72,7 @@ Nenhum vetor burlado. Evidência: `tests/adversarial.test.ts`,
 | A11 Logs sem dado sensível | PASSA | CLI não loga conteúdo do inventário; sem log de credencial |
 | A12 CI verde no main | PASSA | Verificado após o push (ver relatório de publicação) |
 | A13 README + SECURITY.md | PASSA | Ambos na raiz; SECURITY.md com canal de reporte |
-| A14 Sem dependência EOL | PASSA | Node ≥ 24.22.3 pinado; dependências atuais em 09/12/2026 |
+| A14 Sem dependência EOL | PASSA | Node ≥ 24.24.0 pinado; dependências atuais em 09/12/2026 |
 | A15 Branch protection | PASSA | Status checks exigidos no `main`, sem exigir PR |
 | A16 Dependency review | PASSA | Job em PRs, falha em HIGH |
 | A17 Actions por SHA | PASSA | Todas as Actions fixadas por SHA; `actions.lock` verificado |
@@ -90,7 +90,7 @@ Nenhum vetor burlado. Evidência: `tests/adversarial.test.ts`,
 | A29 PWA / service worker | N/A | Não é PWA; sem service worker |
 | A30 Mapa OWASP | PASSA | Tabela em `docs/architecture.md` |
 | A31 Security Advisor | N/A | Sem Supabase/banco neste projeto |
-| A32 Runtime com patch vigente | PASSA | Node ≥ 24.22.3 pinado em `engines` e conferido no CI |
+| A32 Runtime com patch vigente | PASSA | Node ≥ 24.24.0 pinado em `engines` e conferido no CI |
 | A33 Descompactação segura | N/A | O projeto não extrai arquivos compactados |
 | A34 Texto não confiável no CI | PASSA | Sem `pull_request_target`; sem interpolação de evento; `actions.lock` + Zizmor |
 | A35 Contas de bot | N/A | Nenhum bot/App com escrita além do fluxo padrão do GitHub |

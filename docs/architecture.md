@@ -1,6 +1,6 @@
 # Arquitetura — consent-guard
 
-> Stack: Node ≥ 24.22.3 + TypeScript (CLI) + painel web estático (HTML/CSS/JS
+> Stack: Node ≥ 24.24.0 + TypeScript (CLI) + painel web estático (HTML/CSS/JS
 > vanilla, sem dependência externa). Somente leitura: nenhum dado sai da
 > máquina, nenhuma credencial é pedida ou armazenada.
 
