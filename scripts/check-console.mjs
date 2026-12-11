@@ -90,7 +90,9 @@ try {
 }
 
 console.info(`CONSOLE MESSAGES: ${messages.length}`);
-for (const message of messages) console.info(`- ${message}`);
+// CWE-117 (passada 4, 11/12/2026): a mensagem vem do console da PÁGINA
+// (dado não confiável) — \r/\n forjam linhas no log do CI.
+for (const message of messages) console.info(`- ${String(message).replace(/[\r\n]/g, ' ')}`);
 if (messages.length > 0) {
   console.error("FALHA: o console do painel não está silencioso (regra 24 / A39).");
   process.exit(1);

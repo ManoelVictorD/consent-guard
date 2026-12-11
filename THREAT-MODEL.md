@@ -130,3 +130,8 @@ pedida ou autorizada para este projeto.)
   (alerta #7) foi corrigido — o comando `init` cria o arquivo com flag
   exclusiva `wx` (o SO recusa com EEXIST se já existir) em vez de verificar
   a existência antes de escrever.
+
+## Canary token (A49) — plantado 11/12/2026
+
+- **URL:** https://canarytokens.com/terms/static/articles/vynwget84iu5hue7it3lkp274/post.jsp — alerta para victorduarterabelo@gmail.com. Tipo URL (nunca credencial): se a URL for acessada, um alerta vai para o e-mail de monitoramento.
+- **Nunca canary do tipo credencial:** tripularia o A1 (Gitleaks) e enfraqueceria a detecção de segredos reais.
