@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { escapeHtml, renderAppCard, renderDetalhe } from "../src/panel/app.js";
+import { escapeHtml, renderAppCard, renderDetalhe, urlSegura } from "../src/panel/app.js";
 import { parseInventoryText } from "../src/inventory.js";
 import { scoreApp } from "../src/scoring.js";
 import { getGuide } from "../src/guide.js";
@@ -102,5 +102,15 @@ describe("inventário hostil não quebra o scoring", () => {
       ),
     ).toThrow("Inventário inválido");
     expect(({} as Record<string, unknown>).polluted).toBeUndefined();
+  });
+});
+
+describe("urlSegura (auditoria 12/12)", () => {
+  it("só https vira href; javascript:/data: são descartados", () => {
+    expect(urlSegura("https://myaccount.google.com/permissions")).toContain("https://");
+    expect(urlSegura("javascript:alert(1)")).toBe("");
+    expect(urlSegura("data:text/html,<script>alert(1)</script>")).toBe("");
+    expect(urlSegura("  JaVaScRiPt:alert(1)")).toBe("");
+    expect(urlSegura(undefined)).toBe("");
   });
 });

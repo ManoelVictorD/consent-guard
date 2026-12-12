@@ -5,6 +5,8 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
     # TypeScript 7.x bloqueado pelo peer do typescript-eslint (<6.1.0):
     # o Dependabot tentava subir typescript 5.9.3 -> 7.0.2 e a resolução
     # falhava ("Error while updating peer dependency", runs 48260401440 e
@@ -20,3 +22,5 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7

@@ -40,6 +40,13 @@ function esc(value) {
   return escapeHtml(value ?? "");
 }
 
+// Só https vira href: um relatório adulterado com guia "javascript:..."
+// não pode virar código ao clique (defesa em profundidade além do CSP).
+export function urlSegura(value) {
+  const texto = String(value ?? "").trim();
+  return /^https:\/\//i.test(texto) ? texto : "";
+}
+
 function ultimoUso(app) {
   if (app.lastUsed === null || app.lastUsed === undefined) return "sem registro de uso";
   if (app.daysSinceLastUse === 0) return "hoje";
@@ -67,7 +74,7 @@ export function renderAppCard(app) {
     ? `<span class="chip esquecido">Esquecido</span>`
     : "";
   const motivo = app.reasons && app.reasons.length > 0 ? app.reasons[0] : "";
-  const guia = app._guiaUrl || "";
+  const guia = urlSegura(app._guiaUrl);
   return (
     `<article class="app-card ${classe}" data-id="${esc(app.id)}">` +
     `<div class="app-topo">${scoreRing(app)}<div>` +
@@ -167,7 +174,7 @@ export function renderDetalhe(app, guia) {
     `<h3>Por que essa pontuação</h3><ul>${motivos}</ul>` +
     `<h3>O que este app pode fazer (${esc(app.scopes.length)} escopo(s))</h3>${escopos}` +
     `<h3>${esc(guia.title)} — passo a passo</h3><ol>${passos}</ol>` +
-    `<p><a class="btn-revogar" href="${esc(guia.url)}" target="_blank" rel="noopener noreferrer">Abrir a página oficial de revogação</a></p>` +
+    `<p><a class="btn-revogar" href="${esc(urlSegura(guia.url))}" target="_blank" rel="noopener noreferrer">Abrir a página oficial de revogação</a></p>` +
     `<h3>Depois de revogar</h3><ul>${depois}</ul>`
   );
 }
