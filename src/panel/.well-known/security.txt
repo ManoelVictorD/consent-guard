@@ -1,0 +1,6 @@
+Contact: mailto:victorduarterabelo@gmail.com
+Contact: https://github.com/ManoelVictorD/consent-guard/security/advisories/new
+Expires: 2027-12-31T00:00:00Z
+Preferred-Languages: pt-BR, en
+Canonical: https://github.com/ManoelVictorD/consent-guard/blob/main/src/panel/.well-known/security.txt
+Policy: https://github.com/ManoelVictorD/consent-guard/blob/main/SECURITY.md

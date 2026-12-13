@@ -8,7 +8,7 @@
  * Proteções:
  * - path traversal: o caminho pedido é resolvido dentro da pasta do painel
  *   e recusado fora dela (403 genérico, sem detalhe — A8);
- * - só extensões .html/.css/.js são servidas; resto é 404;
+ * - só extensões .html/.css/.js/.txt são servidas (o .txt é o security.txt, A50); resto é 404;
  * - /api/report serve o relatório JSON com no-store;
  * - qualquer método diferente de GET é 405;
  * - header Host só localhost/127.0.0.1 (anti DNS-rebinding — auditoria
@@ -37,6 +37,7 @@ const MIME_TYPES: Record<string, string> = {
   ".css": "text/css; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8",
+  ".txt": "text/plain; charset=utf-8",
 };
 
 export interface ServeOptions {
@@ -47,7 +48,14 @@ export interface ServeOptions {
 }
 
 export function resolvePanelPath(panelDir: string, requestPath: string): string | null {
-  const decoded = decodeURIComponent(requestPath);
+  let decoded: string;
+  try {
+    decoded = decodeURIComponent(requestPath);
+  } catch {
+    // URI malformada (ex.: "%zz") é entrada inválida, não erro interno:
+    // devolve null e o handler responde 404 genérico (A8/A10).
+    return null;
+  }
   const relative = decoded === "/" ? "index.html" : decoded.replace(/^\//, "");
   const resolved = resolve(join(panelDir, relative));
   const base = resolve(panelDir) + sep;
