@@ -199,3 +199,9 @@ npm run check:console # painel no Chromium headless: console zero mensagens
 ## Licença
 
 MIT — ver [`LICENSE`](LICENSE).
+
+## Canário de detecção (A49)
+
+Este repositório tem um canário de detecção (tripwire) plantado: https://canarytokens.com/terms/static/articles/vynwget84iu5hue7it3lkp274/post.jsp
+
+Se essa URL for acessada, um alerta é disparado para o mantenedor — é o alarme de que alguém está sondando o repositório. Não acesse a URL do canário.
