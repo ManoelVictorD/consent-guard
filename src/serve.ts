@@ -11,6 +11,9 @@
  * - só extensões .html/.css/.js são servidas; resto é 404;
  * - /api/report serve o relatório JSON com no-store;
  * - qualquer método diferente de GET é 405;
+ * - header Host só localhost/127.0.0.1 (anti DNS-rebinding — auditoria
+ *   13/12: sem isso, um site malicioso com DNS rebinding lia o
+ *   /api/report do operador);
  * - timeout de socket de 30 s (A20).
  */
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
@@ -59,6 +62,15 @@ export function createPanelServer(options: ServeOptions) {
     try {
       for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
         res.setHeader(name, value);
+      }
+      const hostHeader = (req.headers.host ?? "").toLowerCase();
+      const hostname = hostHeader.startsWith("[")
+        ? hostHeader.slice(0, hostHeader.indexOf("]") + 1)
+        : hostHeader.split(":")[0];
+      if (hostname !== "127.0.0.1" && hostname !== "localhost" && hostname !== "[::1]") {
+        res.writeHead(403, { "content-type": "text/plain; charset=utf-8" });
+        res.end("Host não permitido.");
+        return;
       }
       if (req.method !== "GET") {
         res.writeHead(405, { "content-type": "text/plain; charset=utf-8" });

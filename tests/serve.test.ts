@@ -3,6 +3,7 @@ import { mkdtemp, writeFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { startPanelServer, SECURITY_HEADERS } from "../src/serve.js";
+import { request } from "node:http";
 
 let baseUrl = "";
 let closeServer: () => Promise<void> = async () => {};
@@ -73,6 +74,19 @@ describe("servidor do painel", () => {
   it("recusa método diferente de GET com 405", async () => {
     const res = await fetch(`${baseUrl}/`, { method: "POST", body: "{}" });
     expect(res.status).toBe(405);
+  });
+
+  it("recusa Host forjado (anti DNS-rebinding, auditoria 13/12)", async () => {
+    const url = new URL(baseUrl);
+    const status = await new Promise<number>((resolvePromise, rejectPromise) => {
+      const req = request(
+        { host: url.hostname, port: url.port, path: "/api/report", headers: { host: "evil.example" } },
+        (res) => { res.resume(); resolvePromise(res.statusCode ?? 0); },
+      );
+      req.on("error", rejectPromise);
+      req.end();
+    });
+    expect(status).toBe(403);
   });
 
   it("serve .js com o content-type correto", async () => {
