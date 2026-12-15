@@ -51,7 +51,7 @@ só existe em `127.0.0.1`.
 Pré-requisito: Node.js ≥ 24.24.0.
 
 ```bash
-npm install
+npm ci
 npm run build
 ```
 
