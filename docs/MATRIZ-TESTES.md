@@ -48,3 +48,22 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | Firmware/HIL | N/A | sem firmware/hardware |
 
 GAPs abertos nesta data (dono Pôti, prazo 2026-12-21): Acessibilidade, Visual/regressão, Performance, Carga, Estresse, Soak, Spike, Pentest, Mutação, Snapshot, Compatibilidade, Dispositivo, Responsivo, Migração/dados, Backup/restore, Caos/resiliência, Observabilidade, Smoke/sanidade, i18n.
+
+## Elevação onda 5 — piso A81–A90 (baseline v2.28, regra 46, 16/12/2026)
+
+Ferramenta real com comando que reprova, não menção. Ratchet medido:
+threshold no valor atual medido (piso inteiro) ou acima; meta de subida
+registrada (coverage linhas/funções ≥90, branches ≥85; mutação high=90),
+próxima subida na passada seguinte sem descer o já alcançado.
+
+| Camada | Ferramenta real + comando |
+|---|---|
+| Coverage threshold (A82) | vitest coverage-v8 thresholds 97/98/96/97 (statements/branches/functions/lines) (medido 97.63/98.27/96.66/97.43); roda no CI de push (`npm run test:coverage`) |
+| Mutação (A83) | Stryker src/scoring.ts (vitest runner), score medido 95.93, break=90 em stryker.conf.json; workflow agendado `elevacao.yml` |
+| Axe/a11y (A84) | AGUARDANDO pausa de design 16/12 10:26 — sem mudança de interface nesta passada; dono Pôti, retomar na liberação |
+| Regressão visual (A85) | AGUARDANDO pausa de design 16/12 10:26 — baseline não gerada nesta passada; dono Pôti, retomar na liberação |
+| Performance (A86) | AGUARDANDO pausa de design 16/12 10:26 (budget era medido no script de UI); dono Pôti, retomar na liberação |
+| Frescor (A87) | N/A: sem arquivos de dados (catálogo/guia no código, sem dataset) — superfície de dados inexistente |
+| innerHTML (A88) | 6 atribuições innerHTML confirmadas escapadas (esc()/escapeHtml em todo valor do relatório; payload <img onerror> provado em tests/adversarial.test.ts) |
+| Monolito UI (A89) | nenhum arquivo de UI >800 linhas (conferido na onda 5) |
+| Snapshot local (A90) | trabalho a partir do HEAD remoto confirmado via API; push com parent = HEAD da hora; snapshot local sincronizado após o push |
