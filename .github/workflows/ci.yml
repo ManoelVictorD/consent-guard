@@ -33,6 +33,8 @@ jobs:
         with:
           node-version: 24.24.0
           cache: npm
+      - name: Performance budget (A86/F65)
+        run: node scripts/performance-budget.mjs
       # A32 — runtime com o patch de segurança vigente (Node >= 24.24.0).
       - name: Conferir versão do Node (>= 24.24.0)
         run: |
