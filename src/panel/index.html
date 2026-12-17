@@ -41,9 +41,10 @@
     </header>
 
     <main>
-      <section class="alerta" id="alerta" hidden>
+      <p id="estado-carregando" role="status" aria-live="polite">Carregando o relatório de consentimentos…</p>
+      <section class="alerta" id="alerta" role="alert" hidden>
         <strong>Atenção:</strong>
-        <span id="alerta-texto"></span>
+        <span id="alerta-texto"></span> <button type="button" id="alerta-tentar">Tentar de novo</button>
       </section>
 
       <section class="kpis" id="kpis" aria-label="Resumo da auditoria"></section>

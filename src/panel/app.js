@@ -201,6 +201,8 @@ function aplicarFiltros(report, estado) {
 }
 
 async function init() {
+  const carregando = document.getElementById("estado-carregando");
+  document.getElementById("alerta-tentar")?.addEventListener("click", () => window.location.reload());
   const alerta = document.getElementById("alerta");
   const alertaTexto = document.getElementById("alerta-texto");
   let report;
@@ -209,6 +211,7 @@ async function init() {
     if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
     report = await resposta.json();
   } catch {
+    if (carregando) carregando.hidden = true;
     alerta.hidden = false;
     alertaTexto.textContent =
       "Não foi possível carregar o relatório. Rode `consent-guard audit -i <inventário>` e sirva o painel novamente.";
@@ -226,6 +229,7 @@ async function init() {
     app._guiaUrl = guia ? guia.url : "";
   }
 
+  if (carregando) carregando.hidden = true;
   document.getElementById("kpis").innerHTML = renderKpis(report.summary);
   const dist = renderDistribuicao(report.summary);
   document.getElementById("barra-distribuicao").innerHTML = dist.segmentos;
