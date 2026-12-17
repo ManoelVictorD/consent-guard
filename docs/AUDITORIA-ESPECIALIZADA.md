@@ -23,3 +23,13 @@ Nenhum defeito de código encontrado nesta passada. Painel capturado com relató
 | AUD-09 cético independente | NÃO PASSA — aguardando cético independente | Outro agente re-audita do zero com a folha de contato |
 
 Testes: 47/47 antes e depois (sem mudança de código).
+
+## AUD-09 — cético independente (17/12/2026, segunda verificação)
+Independência: agente diferente de quem auditou/corrigiu AUD-01..08; fonte viva conferida antes da leitura deste documento (tarball do HEAD remoto `a9824a563cd16d6d9a47c5abf7e15ad0876f6fb2`, captura própria nos 3 viewports quando há UI, suíte rodada, folha de contato desktop/mobile olhada procurando gêmeo/arquétipo repetido).
+Tentativas de refutação:
+- AUD-05 innerHTML dinâmico: leitura integral de src/panel/app.js — todo valor do relatório passa por escapeHtml e href só via urlSegura https-only; nenhum valor cru
+- AUD-02/05 captura própria 3 viewports sem relatório: overflowX=0, estado de erro orienta o comando exato; check:console próprio após build: CONSOLE MESSAGES 0
+- AUD-01 folha de contato: vinho/escudo/anel de pontuação próprios, sem gêmeo
+- AUD-06/07 suíte sequencial: 47/47 verdes
+Nenhuma refutação prosperou: cada PASSA/N/A de AUD-01..08 se sustenta na evidência própria do cético.
+| AUD-09 cético independente | PASSA | Tentativas de refutação registradas acima; folha de contato olhada; independência registrada |
