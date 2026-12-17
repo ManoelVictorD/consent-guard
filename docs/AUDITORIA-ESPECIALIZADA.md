@@ -1,0 +1,25 @@
+# Auditoria especializada — 9 auditores (17/12/2026)
+
+Data: 2026-12-17 (passada das 05:30 -03). HEAD auditado: `1bc13a02fa6732ae71ab0ac584d03f959541089a`.
+Método: captura desktop/tablet/mobile com `capturar.py` olhada com rubrica
+(sobreposição, fora de card, corte, overflow, vazio preso, `[object`, datas
+pt-BR), axe-core, assinatura de layout de `auditores.py` comparada aos
+vizinhos do lote, percurso de usuário exercido no navegador, suíte do repo
+antes/depois. Evidência bruta (screenshots, JSON de captura/axe/percurso,
+assinaturas) em `hidden_files/auditoria-especializada-2026-12-17-0530/evidencia (goal seven-per-day-github-projects-program)/consent-guard/` e arquivos do lote na mesma pasta.
+
+Nenhum defeito de código encontrado nesta passada. Painel capturado com relatório de exemplo servido em `/api/report` (dados) e também no estado de erro sem relatório — os dois estados íntegros. Entrega: este registro com evidência.
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-01 design/personalidade | PASSA | Identidade própria: vinho/escudo, anel de pontuação por app, barra de distribuição por faixa; assinatura × vizinhos máxima 0,143 (ci-guardiao) |
+| AUD-02 layout visual | PASSA | Desktop/tablet/mobile com dados e sem dados olhados: overflowX=0, sem sobreposição/corte; estado de erro orienta o comando exato |
+| AUD-03 UX/navegação | PASSA | Percurso exercido: busca "Backup" filtra 12→1 app ("Exibindo 1 de 12"); filtros por provedor/faixa/esquecidos e detalhe com guia de revogação |
+| AUD-04 acessibilidade/performance | PASSA | axe 0 violações com dados; painel estático 28.725 bytes; contraste das faixas com rótulo textual (não só cor) |
+| AUD-05 front-end/console | PASSA | `check:console`: CONSOLE MESSAGES 0; innerHTML só com `escapeHtml` em todo valor do relatório + `urlSegura` https-only (lido no código, testes adversários) |
+| AUD-06 back-end/segurança | PASSA | 47/47 testes: inventário validado, pontuação de risco, serve só em 127.0.0.1, sem credencial armazenada, mapa OWASP em docs |
+| AUD-07 full-stack | PASSA | CLI audit→relatório→painel serve exercido com `examples/report.example.json`; fluxo de erro sem relatório exercido na captura |
+| AUD-08 arsenal/referências | PASSA | arsenal consultado nesta passada: `referencias-github-arsenal.md` (a11yproject, OWASP CheatSheetSeries, awesome-design-systems) e `dashboards-modernos-referencias-ideias.md` (KPI com contexto, torre de controle) → decisão: escape total + CSP/frame-buster (OWASP XSS Cheat Sheet) → evidência: `escapeHtml`/`urlSegura` em `src/panel/app.js` e testes adversários |
+| AUD-09 cético independente | NÃO PASSA — aguardando cético independente | Outro agente re-audita do zero com a folha de contato |
+
+Testes: 47/47 antes e depois (sem mudança de código).
