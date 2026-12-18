@@ -14,6 +14,14 @@ if (typeof window !== "undefined" && window.top !== window.self) {
   }
 }
 
+
+// Elevação ESP-04/12 (2026-12-18): zero innerHTML — o HTML já escapado
+// (escapeHtml em todo dado) é parseado e importado como nós DOM.
+export function definirHtml(elemento, html) {
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  elemento.replaceChildren(...[...doc.body.childNodes].map((n) => document.importNode(n, true)));
+}
+
 const BANDAS = ["Baixo", "Médio", "Alto", "Crítico"];
 const COR_FAIXA = {
   Baixo: "#15803d",
@@ -230,10 +238,10 @@ async function init() {
   }
 
   if (carregando) carregando.hidden = true;
-  document.getElementById("kpis").innerHTML = renderKpis(report.summary);
+  definirHtml(document.getElementById("kpis"), renderKpis(report.summary));
   const dist = renderDistribuicao(report.summary);
-  document.getElementById("barra-distribuicao").innerHTML = dist.segmentos;
-  document.getElementById("legenda-distribuicao").innerHTML = dist.legenda;
+  definirHtml(document.getElementById("barra-distribuicao"), dist.segmentos);
+  definirHtml(document.getElementById("legenda-distribuicao"), dist.legenda);
   aplicarEstilosDistribuicao();
 
   const estado = { busca: "", provedor: "", faixa: "", esquecidos: false, ordenar: "score-desc" };
@@ -246,10 +254,10 @@ async function init() {
     const filtrados = ordenarApps(aplicarFiltros(report, estado), estado.ordenar);
     contagemEl.textContent = `Exibindo ${filtrados.length} de ${report.apps.length} apps.`;
     if (filtrados.length === 0) {
-      appsEl.innerHTML = `<p class="vazio">Nenhum app corresponde aos filtros. Limpe a busca ou amplie a faixa de risco.</p>`;
+      definirHtml(appsEl, `<p class="vazio">Nenhum app corresponde aos filtros. Limpe a busca ou amplie a faixa de risco.</p>`);
       return;
     }
-    appsEl.innerHTML = filtrados.map((app) => renderAppCard(app)).join("");
+    definirHtml(appsEl, filtrados.map((app) => renderAppCard(app)).join(""));
   }
 
   document.getElementById("filtro-busca").addEventListener("input", (evento) => {
@@ -279,7 +287,7 @@ async function init() {
     const app = report.apps.find((item) => item.id === botao.getAttribute("data-detalhe"));
     const guia = app ? report.guides[app.provider] : null;
     if (!app || !guia) return;
-    detalheConteudo.innerHTML = renderDetalhe(app, guia);
+    definirHtml(detalheConteudo, renderDetalhe(app, guia));
     if (typeof dialogo.showModal === "function") dialogo.showModal();
   });
 

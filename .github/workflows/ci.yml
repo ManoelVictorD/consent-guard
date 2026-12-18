@@ -12,6 +12,9 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 # A23 — permissões mínimas do CI. O Scorecard exige o top-level só-leitura
 # (ele recusa publicar quando security-events: write está no global);
@@ -40,7 +43,7 @@ jobs:
         run: |
           node --version
           node -e "const v = process.versions.node.split('.').map(Number); const ok = v[0] > 24 || (v[0] === 24 && (v[1] > 22 || (v[1] === 22 && v[2] >= 3))); if (!ok) { console.error('Node abaixo do minimo A32: ' + process.versions.node); process.exit(1); } console.log('Node ' + process.versions.node + ' OK')"
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run test:coverage
@@ -64,7 +67,7 @@ jobs:
         with:
           node-version: 24.24.0
           cache: npm
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: npm run build
       - name: Instalar chromium headless shell
         run: npx -y playwright@1.57.0 install chromium-headless-shell --with-deps
@@ -83,7 +86,7 @@ jobs:
         with:
           node-version: 24.24.0
           cache: npm
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: npm audit --audit-level=high
 
   trivy:
@@ -117,7 +120,7 @@ jobs:
         with:
           node-version: 24.24.0
           cache: npm
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       # A25 — SBOM CycloneDX das dependências, publicada como artefato do CI.
       - name: Gerar SBOM (CycloneDX)
         run: npm sbom --sbom-format cyclonedx > sbom.cdx.json
@@ -205,7 +208,7 @@ jobs:
           cache: npm
       - name: Instalar dependências e build
         run: |
-          npm ci
+          npm ci --ignore-scripts
           npm run build
       - name: Analisar (envia SARIF automaticamente)
         uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
@@ -296,7 +299,7 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 24.24.0
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - name: Fonte determinística do screenshot (DejaVu, igual à baseline)
         run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-dejavu-core
       - name: Confirmar Chrome pré-instalado no runner
