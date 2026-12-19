@@ -4,6 +4,10 @@
 > Descubra quais apps têm acesso à sua conta, quanto risco cada um representa
 > e como revogar — passo a passo, em linguagem simples.
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](tests/visual/baselines/desktop-1440.png)
+
 ## A dor
 
 O profissional médio autorizou **40–90 apps de terceiros** na conta principal
