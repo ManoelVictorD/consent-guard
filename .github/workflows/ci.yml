@@ -189,6 +189,10 @@ jobs:
     name: CodeQL (SAST, security-extended)
     runs-on: ubuntu-latest
     timeout-minutes: 30 # CG-010: todo job tem timeout
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [javascript-typescript]
     permissions:
       actions: read
       contents: read
@@ -200,7 +204,7 @@ jobs:
       - name: Inicializar CodeQL
         uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
-          languages: javascript-typescript
+          languages: ${{ matrix.language }}
           queries: security-extended
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
@@ -212,6 +216,8 @@ jobs:
           npm run build
       - name: Analisar (envia SARIF automaticamente)
         uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          category: "/language:${{ matrix.language }}"
 
   dependency-review:
     name: Dependency review (PRs)
