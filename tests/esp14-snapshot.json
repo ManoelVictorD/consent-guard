@@ -1,0 +1,31 @@
+{
+ "repo": "consent-guard",
+ "html": "src/panel/index.html",
+ "lang": "lang=\"pt-BR\"",
+ "ids": [
+  "alerta",
+  "alerta-tentar",
+  "alerta-texto",
+  "apps",
+  "barra-distribuicao",
+  "contagem",
+  "conteudo",
+  "detalhe",
+  "detalhe-conteudo",
+  "estado-carregando",
+  "filtro-busca",
+  "filtro-esquecidos",
+  "filtro-faixa",
+  "filtro-provedor",
+  "kpis",
+  "legenda-distribuicao",
+  "ordenar"
+ ],
+ "titulos": [
+  "h1:ConsentGuard",
+  "h2:Distribuição por faixa de risco",
+  "h2:Por que isso importa"
+ ],
+ "gerado": "2026-12-21",
+ "nota": "snapshot estrutural ESP-14; atualizar so com revisao visual registrada"
+}
