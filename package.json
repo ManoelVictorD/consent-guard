@@ -35,6 +35,7 @@
     "check:console": "node scripts/check-console.mjs",
     "dev": "tsx src/cli.ts",
     "lint": "eslint src tests scripts",
+    "design-lint": "node scripts/design-lint.mjs",
     "postbuild": "rm -rf dist/panel && cp -r src/panel dist/panel",
     "serve": "node dist/cli.js serve",
     "start": "node dist/cli.js",
