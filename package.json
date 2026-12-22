@@ -3,7 +3,7 @@
     "consent-guard": "dist/cli.js"
   },
   "dependencies": {
-    "commander": "^14.0.2",
+    "commander": "^15.1.0",
     "zod": "^4.1.12"
   },
   "description": "Auditoria de consentimentos OAuth (Google/Microsoft/GitHub) com pontuação de risco e guia de revogação em pt-BR — somente leitura, sem credencial armazenada.",
