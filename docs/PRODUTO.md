@@ -1,6 +1,6 @@
-# Produto — ConsentGuard
+# Produto - ConsentGuard
 
-Auditoria de consentimentos OAuth (Google/Microsoft/GitHub) com pontuação de risco e guia de revogação em pt-BR — somente leitura, sem credencial armazenada.
+Auditoria de consentimentos OAuth (Google/Microsoft/GitHub) com pontuação de risco e guia de revogação em pt-BR - somente leitura, sem credencial armazenada.
 
 ## Persona
 Quem sente a dor que este projeto resolve, no contexto de uso real
@@ -72,7 +72,7 @@ funcional e disfuncional for aplicado a amostra real.
 | Marca de esquecido por tempo sem uso ou sem registro | Desempenho | Acesso parado é o alvo mais barato para quem rouba token |
 | Painel local com indicadores, filtros e detalhe por aplicativo | Atrativa | Ver a distribuição de risco de uma vez muda a percepção do tamanho do problema |
 | Relatório em Markdown para arquivar e compartilhar com a equipe | Atrativa | Transforma auditoria pessoal em evidência de governança |
-| Inventário de exemplo já preenchido para testar | Indiferente para a maioria | Ajuda a conhecer, mas o valor está no inventário de verdade |
+| Inventário de exemplo já preenchido para testar | Indiferente | Ajuda a conhecer, mas o valor está no inventário de verdade |
 | Revogação automática executada pela ferramenta | Reversa | Exigiria acesso de escrita nas contas e quebraria o somente leitura que sustenta a confiança |
 | Envio do inventário para nuvem para comparar com outros usuários | Reversa | Mapa de acessos de uma pessoa é dado sensível de segurança e não pode virar base de terceiro |
 
