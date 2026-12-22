@@ -1,16 +1,16 @@
 {
-  "budgetBytes": 115500,
-  "measuredBytes": 84870,
-  "measuredAt": "2026-12-16",
-  "measuredHead": "2c42279f200248ba0a796b361af3819625226632",
-  "factor": 1.25,
+  "budgetBytes": 146877,
   "directories": [
     "docs",
     "src"
   ],
+  "factor": 1.25,
+  "measuredAt": "2026-12-22",
+  "measuredBytes": 117501,
+  "measuredHead": "8a4dfda868f2d119f9e4c622011376cb05388c7b",
+  "note": "Ratchet A86/F65: budgetBytes = measuredBytes (soma dos bytes de src/, docs/, web/ e public/ existentes na árvore do HEAD medido) x 1,25, arredondado para cima. Só sobe com medição nova registrada aqui; nunca abaixo do que já foi alcançado. Medição nova em 2026-12-22 após a seção de produto (OST e Kano) em docs/PRODUTO.md elevar docs/ para 46989 bytes.",
   "perDirectoryBytes": {
-    "docs": 16966,
-    "src": 67904
-  },
-  "note": "Ratchet A86/F65: budgetBytes = measuredBytes (soma dos bytes de src/, docs/, web/ e public/ existentes na árvore do HEAD medido) x 1,25, arredondado para cima. Só sobe com medição nova registrada aqui; nunca abaixo do que já foi alcançado."
+    "docs": 46989,
+    "src": 70512
+  }
 }
