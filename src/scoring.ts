@@ -19,13 +19,13 @@
 import { describeScope, type Provider } from "./catalog.js";
 import type { ConsentApp } from "./inventory.js";
 
-export const SCOPE_SCORE_CAP = 55;
-export const MAX_SCORE = 100;
-export const FORGOTTEN_DAYS = 180;
+const SCOPE_SCORE_CAP = 55;
+const MAX_SCORE = 100;
+const FORGOTTEN_DAYS = 180;
 
 export type RiskBand = "Baixo" | "Médio" | "Alto" | "Crítico";
 
-export interface ScoredScope {
+interface ScoredScope {
   scope: string;
   label: string;
   weight: number;

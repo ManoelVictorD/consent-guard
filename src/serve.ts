@@ -47,7 +47,7 @@ export interface ServeOptions {
   host?: string;
 }
 
-export function resolvePanelPath(panelDir: string, requestPath: string): string | null {
+function resolvePanelPath(panelDir: string, requestPath: string): string | null {
   let decoded: string;
   try {
     decoded = decodeURIComponent(requestPath);
@@ -64,7 +64,7 @@ export function resolvePanelPath(panelDir: string, requestPath: string): string 
   return resolved;
 }
 
-export function createPanelServer(options: ServeOptions) {
+function createPanelServer(options: ServeOptions) {
   const host = options.host ?? "127.0.0.1";
   const server = createServer(async (req: IncomingMessage, res: ServerResponse) => {
     try {

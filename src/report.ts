@@ -13,7 +13,7 @@ import { scoreInventory, type RiskBand, type ScoredApp } from "./scoring.js";
 
 export const TOOL_VERSION = "1.0.0";
 
-export interface ReportSummary {
+interface ReportSummary {
   total: number;
   forgotten: number;
   byBand: Record<RiskBand, number>;
@@ -33,7 +33,7 @@ export interface ConsentReport {
   guides: Record<Provider, { title: string; url: string; steps: string[]; after: string[] }>;
 }
 
-export function todayIsoDate(now: Date = new Date()): string {
+function todayIsoDate(now: Date = new Date()): string {
   return now.toISOString().slice(0, 10);
 }
 

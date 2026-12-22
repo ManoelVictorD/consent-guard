@@ -13,11 +13,11 @@
  */
 import { readFile } from "node:fs/promises";
 import { z } from "zod";
-import { PROVIDERS, type Provider } from "./catalog.js";
+import { PROVIDERS } from "./catalog.js";
 
 export const MAX_INVENTORY_BYTES = 1_048_576; // 1 MB
-export const MAX_APPS = 500;
-export const MAX_SCOPES_PER_APP = 50;
+const MAX_APPS = 500;
+const MAX_SCOPES_PER_APP = 50;
 
 const isoDate = z
   .string()
@@ -27,7 +27,7 @@ const isoDate = z
     return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value);
   }, "data inválida");
 
-export const consentAppSchema = z
+const consentAppSchema = z
   .object({
     id: z
       .string()
@@ -51,7 +51,7 @@ export const consentAppSchema = z
     "lastUsed não pode ser anterior a grantedAt",
   );
 
-export const inventorySchema = z
+const inventorySchema = z
   .object({
     version: z.literal(1),
     ownerLabel: z.string().min(1).max(120).optional(),
@@ -69,7 +69,6 @@ export const inventorySchema = z
 
 export type ConsentApp = z.infer<typeof consentAppSchema>;
 export type Inventory = z.infer<typeof inventorySchema>;
-export type { Provider };
 
 export class InventoryError extends Error {
   constructor(message: string) {

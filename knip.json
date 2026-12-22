@@ -1,0 +1,21 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "scripts/*.mjs",
+    "tests/**/*.ts",
+    "fuzz/*.ts",
+    "src/panel/*.js"
+  ],
+  "project": [
+    "src/**/*.ts",
+    "scripts/**/*.mjs"
+  ],
+  "ignoreDependencies": [
+    "@stryker-mutator/core",
+    "@testing-library/react",
+    "axe-core",
+    "eslint",
+    "pngjs",
+    "tsx"
+  ]
+}

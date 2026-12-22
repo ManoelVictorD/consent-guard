@@ -16,7 +16,7 @@
  * (Google OAuth 2.0 Scopes, Microsoft Graph permissions, GitHub OAuth scopes).
  */
 
-export type ScopeCategory =
+type ScopeCategory =
   | "identidade"
   | "leitura"
   | "escrita"
