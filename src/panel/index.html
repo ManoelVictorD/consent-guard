@@ -5,15 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta
       name="description"
-      content="ConsentGuard — auditoria de consentimentos OAuth (Google, Microsoft e GitHub) com pontuação de risco e guia de revogação em pt-BR. Somente leitura, tudo local."
+      content="ConsentGuard: auditoria de consentimentos OAuth (Google, Microsoft e GitHub) com pontuação de risco e guia de revogação em pt-BR. Somente leitura, tudo local."
     />
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<title>ConsentGuard — Auditoria de consentimentos OAuth</title>
+<title>ConsentGuard: Auditoria de consentimentos OAuth</title>
     <link rel="stylesheet" href="styles.css" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 <link rel="stylesheet" href="elevacao-a11y.css">
 <meta property="og:title" content="ConsentGuard">
-<meta property="og:description" content="Auditoria de consentimentos OAuth (Google/Microsoft/GitHub) com pontuação de risco e guia de revogação em pt-BR — somente leitura, sem credencial armazenada.">
+<meta property="og:description" content="Auditoria de consentimentos OAuth (Google/Microsoft/GitHub) com pontuação de risco e guia de revogação em pt-BR, somente leitura, sem credencial armazenada.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 </head>
@@ -41,7 +41,7 @@
           </svg>
           <div>
             <h1>ConsentGuard</h1>
-            <p>Auditoria de consentimentos OAuth — Google · Microsoft · GitHub</p>
+            <p>Auditoria de consentimentos OAuth, Google · Microsoft · GitHub</p>
           </div>
         </div>
         <p class="selo">Somente leitura · Nada sai da sua máquina · Nenhuma credencial</p>
@@ -76,18 +76,15 @@
           <ul>
             <li>
               <strong>Google:</strong>
-              <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>
-              — “Acesso de terceiros”.
+              <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>, “Acesso de terceiros”.
             </li>
             <li>
               <strong>Microsoft:</strong>
-              <a href="https://account.microsoft.com/privacy/app-access">account.microsoft.com/privacy/app-access</a>
-              — “Aplicativos e serviços”.
+              <a href="https://account.microsoft.com/privacy/app-access">account.microsoft.com/privacy/app-access</a>, “Aplicativos e serviços”.
             </li>
             <li>
               <strong>GitHub:</strong>
-              <a href="https://github.com/settings/applications">github.com/settings/applications</a>
-              — “Authorized OAuth Apps”.
+              <a href="https://github.com/settings/applications">github.com/settings/applications</a>, “Authorized OAuth Apps”.
             </li>
           </ul>
         </details>
@@ -126,7 +123,7 @@
           <select id="ordenar">
             <option value="score-desc">Maior risco primeiro</option>
             <option value="score-asc">Menor risco primeiro</option>
-            <option value="nome">Nome (A–Z)</option>
+            <option value="nome">Nome (A a Z)</option>
             <option value="uso">Sem uso há mais tempo</option>
           </select>
         </label>
@@ -139,28 +136,27 @@
         <h2>Por que isso importa</h2>
         <ul>
           <li>
-            O profissional médio autorizou <strong>40–90 apps</strong> de terceiros na
+            O profissional médio autorizou <strong>40 a 90 apps</strong> de terceiros na
             conta principal e mais da metade não é usada há 6+ meses
             (LionScripts, 2026).
           </li>
           <li>
-            Um token OAuth roubado <strong>não precisa de senha nem de MFA</strong> —
-            já está autenticado. O ConsentFix v3 (02/12/2026) mostrou phishing de
+            Um token OAuth roubado <strong>não precisa de senha nem de MFA</strong>, já está autenticado. O ConsentFix v3 (02/12/2026) mostrou phishing de
             consentimento OAuth que contorna MFA por reuso de sessão.
           </li>
           <li>
             No phishing por device-code em M365 (Huntress, 03/12/2026), 468
-            dispositivos invasores atingiram 305 organizações — e trocar a senha
+            dispositivos invasores atingiram 305 organizações, e trocar a senha
             <strong>não remove o acesso</strong>: é preciso excluir o dispositivo.
           </li>
           <li>
-            Em abr/2026, a Vercel teve um client ID OAuth comprometido — o
+            Em abr/2026, a Vercel teve um client ID OAuth comprometido, o
             consentimento em si virou alvo.
           </li>
         </ul>
         <p class="limites">
           Limite honesto: a pontuação é uma heurística de priorização (escopos +
-          tempo sem uso + editor). Ela não prova que um app foi comprometido — e
+          tempo sem uso + editor). Ela não prova que um app foi comprometido, e
           um app com pontuação baixa ainda pode ser malicioso. Revogue tudo o que
           você não reconhece ou não usa.
         </p>
@@ -176,7 +172,7 @@
 
     <footer>
       <p>
-        ConsentGuard 1.0.0 — ferramenta local e gratuita. O relatório exibido aqui
+        ConsentGuard 1.0.0, ferramenta local e gratuita. O relatório exibido aqui
         foi gerado pelo CLI a partir do seu inventário; nenhum dado sai desta máquina.
       </p>
     </footer>

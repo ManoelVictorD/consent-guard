@@ -113,7 +113,7 @@ export const SCOPE_CATALOG: Record<Provider, Record<string, ScopeInfo>> = {
 /** Escopo fora do catálogo: tratado como sensível por precaução (fail-closed). */
 export const UNKNOWN_SCOPE: ScopeInfo = {
   weight: 25,
-  label: "Escopo não catalogado — tratado como sensível por precaução",
+  label: "Escopo não catalogado, tratado como sensível por precaução",
   category: "desconhecido",
   poderoso: false,
 };

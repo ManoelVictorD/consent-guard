@@ -29,7 +29,7 @@ export const REVOCATION_GUIDES: Record<Provider, RevocationGuide> = {
     ],
     after: [
       "Se o app era malicioso ou você não o reconhece, troque a senha da conta e ative a verificação em duas etapas.",
-      "Revise também os dispositivos conectados em https://myaccount.google.com/device-activity — um acesso roubado não some só com a troca de senha.",
+      "Revise também os dispositivos conectados em https://myaccount.google.com/device-activity, um acesso roubado não some só com a troca de senha.",
     ],
   },
   microsoft: {
@@ -45,7 +45,7 @@ export const REVOCATION_GUIDES: Record<Provider, RevocationGuide> = {
     ],
     after: [
       "Se o app era malicioso ou você não o reconhece, troque a senha e ative a verificação em duas etapas.",
-      "Revise os dispositivos em https://account.microsoft.com/devices — no phishing por device-code (Huntress, 03/12/2026), trocar a senha NÃO remove o acesso: é preciso excluir o dispositivo invasor.",
+      "Revise os dispositivos em https://account.microsoft.com/devices, no phishing por device-code (Huntress, 03/12/2026), trocar a senha NÃO remove o acesso: é preciso excluir o dispositivo invasor.",
       "No trabalho, avise o time de segurança: o app pode ter sido autorizado em contas corporativas também.",
     ],
   },

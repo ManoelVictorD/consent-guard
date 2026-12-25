@@ -65,7 +65,7 @@ export function daysBetween(fromIsoDate: string, toIsoDate: string): number {
 
 function dormancyPoints(daysSinceLastUse: number | null, reasons: string[]): number {
   if (daysSinceLastUse === null) {
-    reasons.push("Sem registro de uso — o app pode estar esquecido (+25).");
+    reasons.push("Sem registro de uso, o app pode estar esquecido (+25).");
     return 25;
   }
   if (daysSinceLastUse >= 365) {

@@ -112,7 +112,7 @@ export function renderKpis(summary) {
     {
       numero: summary.forgotten,
       rotulo: "esquecidos (6+ meses sem uso)",
-      detalhe: "Revogar é 1 clique — comece por estes.",
+      detalhe: "Revogar é 1 clique, comece por estes.",
       alerta: summary.forgotten > 0,
     },
     {
@@ -176,12 +176,12 @@ export function renderDetalhe(app, guia) {
   const passos = guia.steps.map((item) => `<li>${esc(item)}</li>`).join("");
   const depois = guia.after.map((item) => `<li>${esc(item)}</li>`).join("");
   return (
-    `<h2>${esc(app.name)} — ${esc(app.score)} (${esc(app.band)})</h2>` +
+    `<h2>${esc(app.name)}: ${esc(app.score)} (${esc(app.band)})</h2>` +
     `<p>${esc(ROTULO_PROVEDOR[app.provider] || app.provider)} · último uso: ${esc(ultimoUso(app))} · ` +
     `concedido em ${esc(app.grantedAt)} · editor verificado: ${esc(app.verifiedPublisher ? "sim" : "não")}</p>` +
     `<h3>Por que essa pontuação</h3><ul>${motivos}</ul>` +
     `<h3>O que este app pode fazer (${esc(app.scopes.length)} escopo(s))</h3>${escopos}` +
-    `<h3>${esc(guia.title)} — passo a passo</h3><ol>${passos}</ol>` +
+    `<h3>${esc(guia.title)}: passo a passo</h3><ol>${passos}</ol>` +
     `<p><a class="btn-revogar" href="${esc(urlSegura(guia.url))}" target="_blank" rel="noopener noreferrer">Abrir a página oficial de revogação</a></p>` +
     `<h3>Depois de revogar</h3><ul>${depois}</ul>`
   );
