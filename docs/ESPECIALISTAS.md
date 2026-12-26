@@ -100,3 +100,21 @@ Camadas aplicáveis executadas no CI do repo (unidade/integração/contrato/e2e/
 - release.yml: removido o fallback com sobrescrita de artefato
   publicado; release existente faz o workflow falhar.
 - ESP-17: gate Knip 6.57.0 no CI (npm run knip apos npm ci e lint), knip.json com entry de scripts, testes, fuzz e painel; baseline 2026-12-22 achou 14 exports mortos sem uso externo, viraram internos (incluido o re-export de Provider removido), e globals usado no eslint.config.js sem declarar, agora declarado; excecoes nomeadas: @stryker-mutator/core, @testing-library/react, axe-core, eslint, pngjs e tsx sao ferramentas de CLI ou carregadas de forma dinamica pelos scripts de QA.
+
+## Passada ESP-08 a ESP-14 de 2026-12-26 (baseline A179)
+
+Revisão por tipo de mudança (ESP-12, SSDF PW.7): pontuação ou
+catálogo de escopos pede leitura humana com exemplo de app real e
+teste de scoring; servidor do painel pede teste adversarial de Host,
+caminho e método; dependência pede auditoria. Automatizado no CI:
+eslint, knip, typecheck, cobertura vitest, mutação com Stryker,
+fuzz, gitleaks, Trivy, scorecard e secret-scan. Triagem desta
+passada: o SLO tinha orçamento sem consequência, agora tem; o painel
+local não tinha teste de CORS, criado; o registro do art. 37 não
+nomeava o inventário OAuth nem o painel em 127.0.0.1, criado.
+
+Vereditos: ESP-08 N/A, CLI com painel web local, sem desktop
+Electron. ESP-09 N/A, sem firmware nem dispositivo. ESP-10 PASSA,
+consequência em docs/SLO.md. ESP-11 PASSA, teste de CORS do painel.
+ESP-12 PASSA, decisão acima. ESP-13 PASSA, registro no PRIVACY.md.
+ESP-14 PASSA, teste de transição de faixa de risco nos limiares.
