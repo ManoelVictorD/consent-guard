@@ -8,7 +8,7 @@
   },
   "description": "Auditoria de consentimentos OAuth (Google/Microsoft/GitHub) com pontuação de risco e guia de revogação em pt-BR — somente leitura, sem credencial armazenada.",
   "devDependencies": {
-    "@eslint/js": "^9.36.0",
+    "@eslint/js": "^10.0.1",
     "@stryker-mutator/core": "^10.1.1",
     "@stryker-mutator/vitest-runner": "^10.1.1",
     "@testing-library/react": "16.3.0",
